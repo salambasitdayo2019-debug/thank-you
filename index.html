@@ -263,11 +263,6 @@ footer{text-align:center;color:var(--mut);font-size:.82rem;padding:26px 16px 10p
   var st=document.querySelector('.steps');
   new IntersectionObserver(function(es,o){if(es[0].isIntersecting){st.classList.add('in');o.disconnect()}},{threshold:.3}).observe(st);
 
-  // fee count-up
-  var amt=document.querySelector('.fee .amt');
-  new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();var t0=performance.now();
-    (function f(n){var p=Math.min(1,(n-t0)/1200);amt.textContent='\u20A6'+Math.round(1000*(1-Math.pow(1-p,3))).toLocaleString('en-NG');if(p<1)requestAnimationFrame(f)})(t0)},{threshold:.6}).observe(amt);
-
   // button ripple
   document.querySelectorAll('.btn,.sticky a,.copy').forEach(function(b){
     if(b.classList.contains('copy'))return;
