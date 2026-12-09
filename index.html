@@ -63,31 +63,128 @@ footer{text-align:center;color:var(--mut);font-size:.82rem;padding:26px 16px 10p
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pulse{50%{opacity:.3;transform:scale(1.4)}}
 @keyframes glow{0%,100%{box-shadow:0 8px 20px rgba(37,211,102,.35)}50%{box-shadow:0 8px 32px rgba(37,211,102,.7)}}
+
+
+/* ---- social proof popup ---- */
+.toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:360px;background:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 36px rgba(20,33,61,.22);border:1px solid var(--line);z-index:40;transform:translateX(-130%);opacity:0;transition:transform .55s cubic-bezier(.2,1.2,.4,1),opacity .4s}
+.toast.show{transform:none;opacity:1}
+.toast .av{flex:0 0 44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--g),#25d366);color:#fff;font-weight:800;font-size:1.1rem;display:grid;place-items:center}
+.toast .tx{flex:1;font-size:.9rem;line-height:1.35;min-width:0}
+.toast .tx b{color:var(--ink)}
+.toast .tx small{display:flex;align-items:center;gap:6px;color:var(--mut);margin-top:3px;font-size:.78rem}
+.toast .tx small i{width:8px;height:8px;border-radius:50%;background:#25d366;animation:pulse 1.2s infinite}
+.toast .x{border:0;background:none;color:#9aa3b2;font-size:1.3rem;line-height:1;cursor:pointer;padding:4px}
+.toast::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px;background:var(--g);transform-origin:left;transform:scaleX(0)}
+.toast.show::after{animation:tbar 5s linear forwards}
+@keyframes tbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* ---- extra animations ---- */
+.bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);animation:float 7s ease-in-out infinite;pointer-events:none}
+.b1{width:18px;height:18px;left:12%;top:28%}
+.b2{width:30px;height:30px;right:14%;top:18%;animation-delay:-2s;animation-duration:9s}
+.b3{width:12px;height:12px;left:30%;bottom:20%;animation-delay:-4s}
+.b4{width:22px;height:22px;right:26%;bottom:14%;animation-delay:-1s;animation-duration:8s}
+.hero h1,.hero p,.timer{animation:rise .7s both}
+.hero h1{animation-delay:.5s}.hero p{animation-delay:.7s}.timer{animation-delay:.9s}
+.tick::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #fff;animation:ripple 2s 1s infinite}
+.ph{display:inline-block;animation:ring 2.4s 1.5s infinite;transform-origin:50% 60%}
+.bar{height:4px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden;max-width:240px;margin:12px auto 0;position:relative;z-index:1;animation:rise .7s 1.1s both}
+.bar i{display:block;height:100%;width:100%;background:#ffd166;border-radius:4px;transform-origin:left;transition:transform 1s linear}
+.steps li{opacity:0;transform:translateX(-24px);transition:opacity .5s,transform .5s}
+.steps.in li{opacity:1;transform:none}
+.steps.in li:nth-child(1){transition-delay:.1s}.steps.in li:nth-child(2){transition-delay:.3s}
+.steps.in li:nth-child(3){transition-delay:.5s}.steps.in li:nth-child(4){transition-delay:.7s}
+.steps.in .n{animation:bump .5s both}
+.steps.in li:nth-child(1) .n{animation-delay:.2s}.steps.in li:nth-child(2) .n{animation-delay:.4s}
+.steps.in li:nth-child(3) .n{animation-delay:.6s}.steps.in li:nth-child(4) .n{animation-delay:.8s}
+.badge{animation:blink 1.6s infinite}
+.fee{position:relative;overflow:hidden;animation:breathe 2.6s ease-in-out infinite}
+.fee::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:sweep 3.2s infinite}
+.acct{transition:transform .3s,box-shadow .3s}
+.acct:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,33,61,.1)}
+.copy{animation:nudge 3s 2s infinite}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 2.8s 1s infinite}
+.btn svg{animation:wiggle 2.5s infinite}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rp .6s linear;pointer-events:none}
+.card{transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-3px)}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@keyframes float{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-22px) translateX(10px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes ripple{from{transform:scale(1);opacity:.7}to{transform:scale(1.9);opacity:0}}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-18deg)}70%{transform:rotate(16deg)}75%{transform:rotate(-14deg)}80%{transform:rotate(12deg)}85%{transform:rotate(0)}}
+@keyframes bump{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes blink{50%{opacity:.65;transform:scale(1.05)}}
+@keyframes breathe{50%{transform:scale(1.03)}}
+@keyframes sweep{0%{left:-60%}60%,100%{left:130%}}
+@keyframes nudge{0%,90%,100%{transform:none}93%{transform:translateX(-4px)}96%{transform:translateX(4px)}}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-12deg)}85%{transform:rotate(12deg)}}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+
+/* ---- round 3 animations ---- */
+#sp{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background:linear-gradient(90deg,#ffd166,#ff8a00,#25d366);transform-origin:left;transform:scaleX(0)}
+.hero{background:linear-gradient(135deg,#0f9d58,#0b7a44,#12b76a,#0b7a44);background-size:300% 300%;animation:gradshift 10s ease infinite}
+.fe{position:absolute;bottom:-30px;font-size:1.4rem;opacity:0;animation:rise2 7s linear infinite;pointer-events:none;z-index:0}
+.f1{left:8%}.f2{left:28%;animation-delay:-2.5s;animation-duration:8s}.f3{left:52%;animation-delay:-4s}.f4{left:74%;animation-delay:-1s;animation-duration:9s}.f5{left:90%;animation-delay:-5.5s}
+.down{position:absolute;left:50%;bottom:12px;margin-left:-10px;font-size:1.4rem;line-height:1;color:#fff;opacity:.8;animation:bounce 1.6s infinite;z-index:1}
+.road{position:relative;height:34px;margin:-6px 0 14px;overflow:hidden;border-bottom:3px dashed var(--line)}
+.truck{position:absolute;bottom:2px;left:-12%;font-size:1.7rem;display:inline-block;transform:scaleX(-1);animation:drive 7s linear infinite}
+.truck::before{content:"\1F4A8";position:absolute;right:-.9em;top:.2em;font-size:.8em;transform:scaleX(-1);animation:puff .7s infinite}
+.steps.in li.act .n{background:var(--o);box-shadow:0 0 0 8px rgba(255,138,0,.22)}
+.steps.in li.act b{color:var(--g2)}
+.steps li .n,.steps li b{transition:background .4s,box-shadow .4s,color .4s}
+.rv h2::after{content:"";display:block;height:3px;width:0;margin-top:6px;border-radius:3px;background:var(--g);transition:width .8s .35s}
+.rv.in h2::after{width:48px}
+.rv.r{transform:translateX(44px)}
+.rv.r.in{transform:none}
+.fee{animation:breathe 2.6s ease-in-out infinite,bcol 2.6s ease-in-out infinite}
+.vh{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;font-weight:700;font-size:.85rem;padding:7px 14px;border-radius:99px;margin-bottom:12px;animation:vpulse 1.8s infinite}
+.lk{display:inline-block;animation:bounce 2s infinite}
+.row{transition:background .25s}
+.row:hover{background:#f3faf6}
+.tick{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both,tfloat 3.5s 1.2s ease-in-out infinite}
+@keyframes gradshift{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes rise2{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.9}90%{opacity:.6}100%{transform:translateY(-330px) rotate(25deg);opacity:0}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes drive{0%{left:-12%}100%{left:105%}}
+@keyframes puff{0%{opacity:.9;transform:scaleX(-1) translateX(0) scale(.7)}100%{opacity:0;transform:scaleX(-1) translateX(-14px) scale(1.2)}}
+@keyframes bcol{0%,100%{border-color:#ff8a00}50%{border-color:#ffc266}}
+@keyframes vpulse{0%{box-shadow:0 0 0 0 rgba(15,157,88,.5)}100%{box-shadow:0 0 0 14px rgba(15,157,88,0)}}
+@keyframes tfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.fe,.truck,.down{display:none}.hero{animation:none}.rv.r{transform:none}.rv h2::after{width:48px}#sp{display:none}}
+@media(prefers-reduced-motion:reduce){#cf,.bub{display:none}.steps li{opacity:1;transform:none}.hero h1,.hero p,.timer,.bar{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.tick path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<div id="sp"></div>
 
+<canvas id="cf"></canvas>
 <header class="hero">
+  <span class="fe f1">📦</span><span class="fe f2">🚚</span><span class="fe f3">✅</span><span class="fe f4">📱</span><span class="fe f5">🎁</span>
+  <i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i><i class="bub b4"></i>
   <div class="tick"><svg viewBox="0 0 44 44"><path d="M10 23l8 8 16-17"/></svg></div>
   <h1>Your Order Has Been Placed! 🎉</h1>
-  <p>Our team will call you within <b>40 minutes</b> to confirm your delivery details. Please pick up when we call. Check your phone! 📞</p>
-  <div class="timer"><i class="ring"></i><span>Call expected in</span><span class="t" id="t">40:00</span></div>
+  <p>Our team will call you within <b>2 hours</b> to confirm your delivery details. Please pick up when we call. Check your phone! <span class="ph">📞</span></p>
+  <div class="timer"><i class="ring"></i><span>Call expected in</span><span class="t" id="t">02:00:00</span></div>
+  <div class="bar"><i id="pb"></i></div>
+  <span class="down">⌄</span>
 </header>
 
 <main class="wrap">
 
   <section class="card pull rv">
     <h2>📦 What Happens Next?</h2>
+    <div class="road"><span class="truck">🚚</span></div>
     <ol class="steps">
-      <li><div class="n">1</div><div><b>We Call You to Confirm</b><small>Our team will call within 40 minutes to verify your address and confirm your order.</small></div></li>
+      <li><div class="n">1</div><div><b>We Call You to Confirm</b><small>Our team will call within 2 hours to verify your address and confirm your order.</small></div></li>
       <li><div class="n">2</div><div><b>We Pack &amp; Ship</b><small>Your package is packed and dispatched to your location — Lagos, Abuja, PH, or anywhere nationwide.</small></div></li>
       <li><div class="n">3</div><div><b>You Receive &amp; Verify</b><small>Open the package, confirm it's the original Product.</small></div></li>
       <li><div class="n">4</div><div><b>Pay the Rider</b><small>Only after you are satisfied. That's our promise.</small></div></li>
     </ol>
   </section>
 
-  <section class="card alert rv" id="pay">
+  <section class="card alert rv r" id="pay">
     <span class="badge">⚠️ IMPORTANT</span>
     <h2>Secure Your Delivery With A Commitment Fee</h2>
     <p><b>THIS IS HOW WE FILTER SERIOUS BUYERS FROM UNSERIOUS ONES.</b></p>
@@ -111,25 +208,28 @@ footer{text-align:center;color:var(--mut);font-size:.82rem;padding:26px 16px 10p
 
   <section class="card rv">
     <h2>🎥 Watch This , Why The Commitment Fee Matters</h2>
+    <div class="vh">▶ Tap play to watch</div>
     <video controls playsinline preload="metadata" src="https://cmb.bigonhealth.xyz/wp-content/uploads/2026/02/dear.mp4"></video>
   </section>
 
 </main>
 
-<footer>© 2026. All rights reserved.<br>🔒 This is a secure page.</footer>
+<footer>© 2026. All rights reserved.<br><span class="lk">🔒</span> This is a secure page.</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><div class="av" id="tav">W</div><div class="tx"><b id="tn">Mr Wale</b> <span id="tl">from Ikeja, Lagos</span><br>just received their product<small><i></i><span id="tt">2 minutes ago</span> · Verified delivery</small></div><button class="x" id="tx" aria-label="Close">&times;</button></div>
 
 <div class="sticky" id="stk"><a id="wa2" href="#">📲 Send Receipt on WhatsApp</a></div>
 
 <script>
 (function(){
-  // countdown (40 min, persists on refresh)
-  var KEY='mad_call_end',end;
+  // countdown (2 hours, persists on refresh)
+  var KEY='call_end_2h',end;
   try{end=+sessionStorage.getItem(KEY)}catch(e){}
-  if(!end){end=Date.now()+40*60*1000;try{sessionStorage.setItem(KEY,end)}catch(e){}}
+  if(!end){end=Date.now()+2*60*60*1000;try{sessionStorage.setItem(KEY,end)}catch(e){}}
   var t=document.getElementById('t');
   function tick(){
     var s=Math.max(0,Math.round((end-Date.now())/1000));
-    t.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    t.textContent=String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
     if(s<=0)t.textContent='Any moment now';
   }
   tick();setInterval(tick,1000);
@@ -153,6 +253,73 @@ footer{text-align:center;color:var(--mut);font-size:.82rem;padding:26px 16px 10p
   var stk=document.getElementById('stk'),main=document.getElementById('wa');
   new IntersectionObserver(function(es){stk.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)}).observe(main);
   window.addEventListener('scroll',function(){if(main.getBoundingClientRect().top>innerHeight)stk.classList.add('show')},{passive:true});
+
+  // progress bar
+  var pb=document.getElementById('pb');
+  function bar(){pb.style.transform='scaleX('+Math.max(0,(end-Date.now())/7200000)+')'}
+  bar();setInterval(bar,1000);
+
+  // steps stagger
+  var st=document.querySelector('.steps');
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){st.classList.add('in');o.disconnect()}},{threshold:.3}).observe(st);
+
+  // fee count-up
+  var amt=document.querySelector('.fee .amt');
+  new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();var t0=performance.now();
+    (function f(n){var p=Math.min(1,(n-t0)/1200);amt.textContent='\u20A6'+Math.round(1000*(1-Math.pow(1-p,3))).toLocaleString('en-NG');if(p<1)requestAnimationFrame(f)})(t0)},{threshold:.6}).observe(amt);
+
+  // button ripple
+  document.querySelectorAll('.btn,.sticky a,.copy').forEach(function(b){
+    if(b.classList.contains('copy'))return;
+    b.addEventListener('pointerdown',function(e){var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)/6,x=document.createElement('span');
+      x.className='rip';x.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
+      b.style.position='relative';b.style.overflow='hidden';b.appendChild(x);setTimeout(function(){x.remove()},600)})});
+
+  // confetti burst
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var c=document.getElementById('cf'),g=c.getContext('2d'),W,H,P=[],cols=['#0f9d58','#ffd166','#ff8a00','#25d366','#ffffff','#4cc9f0'];
+    function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+    for(var i=0;i<110;i++)P.push({x:W/2,y:H*.3,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,w:6+Math.random()*6,h:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length]});
+    var start=performance.now();
+    (function loop(n){g.clearRect(0,0,W,H);var alive=0;
+      P.forEach(function(p){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y<H+20){alive++;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.globalAlpha=Math.max(0,1-(n-start)/3800);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()}});
+      if(alive&&n-start<3800)requestAnimationFrame(loop);else c.remove()})(start);
+  }
+
+  // social proof popup
+  var people=[['Mr Wale','Ikeja, Lagos'],['Mrs Chioma','Enugu'],['Mr Emeka','Port Harcourt'],['Miss Aisha','Kano'],['Mr Tunde','Ibadan'],['Mrs Folake','Lekki, Lagos'],['Mr Ibrahim','Abuja'],['Miss Ngozi','Onitsha'],['Mr Segun','Abeokuta'],['Mrs Blessing','Benin City'],['Mr Chidi','Owerri'],['Miss Zainab','Kaduna'],['Mr Kelvin','Warri'],['Mrs Bukola','Ado-Ekiti'],['Mr Femi','Surulere, Lagos'],['Miss Amaka','Awka']];
+  var times=['1 minute ago','2 minutes ago','3 minutes ago','5 minutes ago','8 minutes ago','12 minutes ago','just now'];
+  var tg=document.getElementById('toast'),pi=Math.floor(Math.random()*people.length),closed=false;
+  function showToast(){
+    if(closed)return;
+    var p=people[pi%people.length];pi++;
+    document.getElementById('tn').textContent=p[0];
+    document.getElementById('tl').textContent='from '+p[1];
+    document.getElementById('tav').textContent=p[0].split(' ')[1].charAt(0);
+    document.getElementById('tt').textContent=times[Math.floor(Math.random()*times.length)];
+    tg.classList.remove('show');void tg.offsetWidth;tg.classList.add('show');
+    setTimeout(function(){tg.classList.remove('show')},5000);
+    setTimeout(showToast,5000+7000+Math.random()*7000);
+  }
+  document.getElementById('tx').addEventListener('click',function(){closed=true;tg.classList.remove('show')});
+  setTimeout(showToast,6000);
+
+  // scroll progress bar
+  var sp=document.getElementById('sp');
+  function prog(){var h=document.documentElement.scrollHeight-innerHeight;sp.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+  addEventListener('scroll',prog,{passive:true});prog();
+
+  // highlight steps one after another
+  var lis=document.querySelectorAll('.steps li'),ai=0;
+  setInterval(function(){lis.forEach(function(l){l.classList.remove('act')});lis[ai%lis.length].classList.add('act');ai++},2200);
+
+  // hide scroll hint after scrolling
+  var dn=document.querySelector('.down');
+  addEventListener('scroll',function(){if(scrollY>60&&dn)dn.style.display='none'},{passive:true});
+
+  // pause video hint once played
+  var vv=document.querySelector('video'),vh=document.querySelector('.vh');
+  vv.addEventListener('play',function(){vh.style.display='none'});
 })();
 </script>
 </body>
