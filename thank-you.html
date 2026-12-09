@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Placed – Maduhara</title>
+<style>
+:root{--g:#0f9d58;--g2:#0b7a44;--o:#ff8a00;--ink:#14213d;--mut:#5b6478;--bg:#f4f8f5;--card:#fff;--line:#e3ebe6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:84px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(160deg,var(--g),var(--g2));color:#fff;text-align:center;padding:44px 16px 70px;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero::before{width:220px;height:220px;top:-70px;left:-60px}
+.hero::after{width:160px;height:160px;bottom:-50px;right:-40px}
+.tick{width:84px;height:84px;margin:0 auto 18px;background:#fff;border-radius:50%;display:grid;place-items:center;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both;position:relative;z-index:1}
+.tick svg{width:44px;height:44px}
+.tick path{stroke:var(--g);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:draw .6s .45s forwards}
+.hero h1{font-size:1.7rem;line-height:1.2;margin-bottom:10px;position:relative;z-index:1}
+.hero p{opacity:.95;max-width:440px;margin:0 auto;position:relative;z-index:1}
+.timer{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:9px 18px;border-radius:99px;font-weight:700;position:relative;z-index:1}
+.timer .ring{width:10px;height:10px;border-radius:50%;background:#ffd166;animation:pulse 1.2s infinite}
+.timer span.t{font-variant-numeric:tabular-nums;font-size:1.1rem}
+.card{background:var(--card);border-radius:20px;padding:22px 18px;box-shadow:0 8px 28px rgba(20,33,61,.07);border:1px solid var(--line);margin-top:20px}
+.pull{margin-top:-40px;position:relative;z-index:2}
+h2{font-size:1.2rem;margin-bottom:16px}
+.steps{list-style:none;position:relative}
+.steps::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(to bottom,var(--line) 0 6px,transparent 6px 12px)}
+.steps li{display:flex;gap:14px;margin-bottom:18px;position:relative}
+.steps li:last-child{margin-bottom:0}
+.n{flex:0 0 40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 5px #e6f5ec;z-index:1}
+.steps b{display:block}
+.steps small{color:var(--mut);font-size:.92rem}
+.alert{background:linear-gradient(135deg,#fff7e8,#fff1d6);border:1.5px solid #ffd58a}
+.badge{display:inline-block;background:var(--o);color:#fff;font-size:.75rem;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.alert h2{font-size:1.15rem;margin-bottom:8px}
+.alert p{color:#4a4a4a;font-size:.96rem;margin-bottom:10px}
+.fee{text-align:center;margin:14px 0;padding:14px;background:#fff;border-radius:16px;border:2px dashed var(--o)}
+.fee .amt{font-size:2.4rem;font-weight:900;color:var(--o);line-height:1.1}
+.fee small{color:var(--mut)}
+.acct{background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden;margin-top:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row span{color:var(--mut);font-size:.88rem}
+.row b{font-size:1.05rem;text-align:right}
+.num{font-size:1.3rem!important;letter-spacing:.06em}
+.copy{border:0;background:var(--ink);color:#fff;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:.85rem;transition:.2s}
+.copy:active{transform:scale(.94)}
+.copy.ok{background:var(--g)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;font-size:1.05rem;padding:16px;border-radius:16px;margin-top:16px;box-shadow:0 8px 20px rgba(37,211,102,.35);animation:glow 2.2s infinite}
+.btn:active{transform:scale(.98)}
+.btn svg{width:24px;height:24px;fill:#fff}
+.note{text-align:center;color:var(--mut);font-size:.88rem;margin-top:10px}
+video{width:100%;border-radius:16px;background:#000;display:block;max-height:420px}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:26px 16px 10px}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:20;transform:translateY(120%);transition:transform .4s}
+.sticky.show{transform:none}
+.sticky a{display:flex;justify-content:center;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;padding:13px;border-radius:14px;max-width:608px;margin:0 auto}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pulse{50%{opacity:.3;transform:scale(1.4)}}
+@keyframes glow{0%,100%{box-shadow:0 8px 20px rgba(37,211,102,.35)}50%{box-shadow:0 8px 32px rgba(37,211,102,.7)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.tick path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="tick"><svg viewBox="0 0 44 44"><path d="M10 23l8 8 16-17"/></svg></div>
+  <h1>Your Order Has Been Placed! 🎉</h1>
+  <p>Our team will call you within <b>40 minutes</b> to confirm your delivery details. Please pick up when we call. Check your phone! 📞</p>
+  <div class="timer"><i class="ring"></i><span>Call expected in</span><span class="t" id="t">40:00</span></div>
+</header>
+
+<main class="wrap">
+
+  <section class="card pull rv">
+    <h2>📦 What Happens Next?</h2>
+    <ol class="steps">
+      <li><div class="n">1</div><div><b>We Call You to Confirm</b><small>Our team will call within 40 minutes to verify your address and confirm your order.</small></div></li>
+      <li><div class="n">2</div><div><b>We Pack &amp; Ship</b><small>Your Maduhara package is packed and dispatched to your location — Lagos, Abuja, PH, or anywhere nationwide.</small></div></li>
+      <li><div class="n">3</div><div><b>You Receive &amp; Verify</b><small>Open the package, confirm it's the original Maduhara.</small></div></li>
+      <li><div class="n">4</div><div><b>Pay the Rider</b><small>Only after you are satisfied. That's our promise.</small></div></li>
+    </ol>
+  </section>
+
+  <section class="card alert rv" id="pay">
+    <span class="badge">⚠️ IMPORTANT</span>
+    <h2>Secure Your Delivery With A Commitment Fee</h2>
+    <p><b>THIS IS HOW WE FILTER SERIOUS BUYERS FROM UNSERIOUS ONES.</b></p>
+    <p>Because of the huge losses we have incurred delivering to unserious customers who place orders and are unavailable on delivery day — wasting our time, money, and resources — we now collect a small commitment fee of:</p>
+    <div class="fee"><div class="amt">₦1,000</div><small>✅ Deducted from the total sum of your order at delivery</small></div>
+
+    <h2 style="margin-top:18px">💳 Make Payment To The Account Below</h2>
+    <div class="acct">
+      <div class="row"><div><span>Account No</span><br><b class="num" id="acc">6709922013</b></div><button class="copy" id="cp" type="button">Copy</button></div>
+      <div class="row"><span>Bank Name</span><b>FCMB</b></div>
+      <div class="row"><span>Account Name</span><b>Yannis Marketing</b></div>
+    </div>
+
+    <p style="margin-top:16px;text-align:center"><b>After payment, tap the button below to send your receipt via WhatsApp:</b></p>
+    <a class="btn" id="wa" href="https://api.whatsapp.com/send?phone=2348136899290&text=Good%20day%2C%20Janis%2C%20The%20image%20below%20is%20the%20receipt%20for%20my%20Commitment%20Fee" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.700 1 1-3.600-.2-.4A10 10 0 1 1 12 22zm5.500-7.500c-.3-.2-1.800-.9-2-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7 0a8 8 0 0 1-4-3.500c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.700 3.700 0 0 0-1.100 2.700c0 1.600 1.200 3.200 1.300 3.400s2.300 3.500 5.600 4.900c2 .8 2.800.9 3.800.7.600-.1 1.800-.7 2-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg>
+      Send Receipt on WhatsApp
+    </a>
+    <p class="note">🔒 Fast confirmation once we receive your receipt</p>
+  </section>
+
+  <section class="card rv">
+    <h2>🎥 Watch This — Why The Commitment Fee Matters</h2>
+    <video controls playsinline preload="metadata" src="https://cmb.bigonhealth.xyz/wp-content/uploads/2026/02/dear.mp4"></video>
+  </section>
+
+</main>
+
+<footer>© 2025 Maduhara. All rights reserved.<br>🔒 This is a secure page.</footer>
+
+<div class="sticky" id="stk"><a id="wa2" href="#">📲 Send Receipt on WhatsApp</a></div>
+
+<script>
+(function(){
+  // countdown (40 min, persists on refresh)
+  var KEY='mad_call_end',end;
+  try{end=+sessionStorage.getItem(KEY)}catch(e){}
+  if(!end){end=Date.now()+40*60*1000;try{sessionStorage.setItem(KEY,end)}catch(e){}}
+  var t=document.getElementById('t');
+  function tick(){
+    var s=Math.max(0,Math.round((end-Date.now())/1000));
+    t.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    if(s<=0)t.textContent='Any moment now';
+  }
+  tick();setInterval(tick,1000);
+
+  // copy account number
+  var cp=document.getElementById('cp');
+  cp.addEventListener('click',function(){
+    var n=document.getElementById('acc').textContent.trim();
+    function done(){cp.textContent='Copied ✓';cp.classList.add('ok');setTimeout(function(){cp.textContent='Copy';cp.classList.remove('ok')},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(done,fallback)}else fallback();
+    function fallback(){var i=document.createElement('input');i.value=n;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove();done()}
+  });
+
+  // sticky button shares the WhatsApp link
+  document.getElementById('wa2').href=document.getElementById('wa').href;
+  document.getElementById('wa2').target='_blank';
+
+  // reveal on scroll + sticky bar logic
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  var stk=document.getElementById('stk'),main=document.getElementById('wa');
+  new IntersectionObserver(function(es){stk.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)}).observe(main);
+  window.addEventListener('scroll',function(){if(main.getBoundingClientRect().top>innerHeight)stk.classList.add('show')},{passive:true});
+})();
+</script>
+</body>
+</html>
